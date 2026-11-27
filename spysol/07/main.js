@@ -55,6 +55,7 @@ class SpyCard extends HTMLElement {
     /*
     reserve(yes) { this.toggleAttribute("reserve", yes); }
     select(yes)  { this.toggleAttribute("select",  yes); }
+    */
 
     selectHand(yes) {
         let card = this;
@@ -62,7 +63,6 @@ class SpyCard extends HTMLElement {
            card.select(yes);
         } while ( card = card.nextSibling ) ;
     }
-    */
 
     moveHand(dst) {
         let card, cards;
@@ -282,7 +282,8 @@ function draw() {
 }
 
 function onDragStart(event) {
-    spy.dragging = event.target;
+    spy.dragging = event.currentTarget;
+    console.log(spy.dragging);
     spy.dragging.selectHand(true);
 }
 
