@@ -37,7 +37,6 @@ function start() {
         counter = 0;
         DOM.progress.value = counter;
         DOM.progress.max = goal;
-        showTime(true);
         clearInterval(interval_id);
         interval_id = setInterval(tick, 1000);
     }
@@ -46,13 +45,11 @@ function start() {
 // Callback for 'Stop' button.
 function stop() {
     clearInterval(interval_id);
-    showTime(false);
 }
 
 // Callback for 'Reset' button.
 function reset() {
     DOM.minutes.value = DEFAULT_MINUTES;
-    showTime(false);
 }
 
 function tick() {
@@ -68,9 +65,11 @@ function tick() {
     }
 }
 
+/*
 function showTime(show) {
     DOM.state.style.visibility = show ? "visible" : "hidden";
 }
+*/
 
 
 if (document.readyState === "complete") {

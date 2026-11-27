@@ -113,5 +113,4 @@ details h1 {
 }
 
 :not(.running) .state {
-    visibility: hidden;
 }
