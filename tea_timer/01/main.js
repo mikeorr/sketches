@@ -14,7 +14,9 @@ function init() {
     if (!initialized) {
         DOM.state    = document.querySelector(".state");
         DOM.minutes  = document.querySelector("#minutes");
-        DOM.time     = document.querySelector("time");
+        DOM.minute  = document.querySelector("#minute");
+        DOM.second  = document.querySelector("#second");
+        DOM.colon  = document.querySelector("#colon");
         DOM.progress = document.querySelector("progress");
         DOM.reset    = document.querySelector("#reset");
         DOM.start    = document.querySelector("#start");
@@ -38,6 +40,8 @@ function start() {
         DOM.progress.value = counter;
         DOM.progress.max = goal;
         clearInterval(interval_id);
+        tick();
+        DOM.colon.classList.remove("invisible");
         interval_id = setInterval(tick, 1000);
     }
 }
@@ -45,11 +49,14 @@ function start() {
 // Callback for 'Stop' button.
 function stop() {
     clearInterval(interval_id);
+    DOM.colon.classList.remove("invisible");
 }
 
 // Callback for 'Reset' button.
 function reset() {
+    clearInterval(interval_id);
     DOM.minutes.value = DEFAULT_MINUTES;
+    DOM.colon.classList.remove("invisible");
 }
 
 function tick() {
@@ -57,23 +64,15 @@ function tick() {
     console.log("tick", counter);
     if (counter <= goal) {
         const waiting = goal - counter;
-        const minutes = Math.floor(waiting / 60);
-        const seconds = Math.floor(waiting % 60).toString().padStart(2, "0");
-        DOM.time.innerText = `${minutes}:${seconds}`;
+        const minute = Math.floor(waiting / 60);
+        const second = Math.floor(waiting % 60).toString().padStart(2, "0");
+        DOM.minute.innerText = minute;
+        DOM.second.innerText = second;
+        DOM.colon.classList.toggle("invisible");
         DOM.progress.value = counter;
     } else {
     }
 }
 
-/*
-function showTime(show) {
-    DOM.state.style.visibility = show ? "visible" : "hidden";
-}
-*/
 
-
-if (document.readyState === "complete") {
-    init();
-} else {
-    document.addEventListener("DOMContentLoaded", init, {once: true});
-}
+init();

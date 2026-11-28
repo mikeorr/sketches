@@ -44,7 +44,7 @@ input[type=number] {
     width: 3em;
 }
 
-time {
+#time {
     display: block;
     font-size: 4em;
     text-align: center;
@@ -64,7 +64,7 @@ progress:indeterminate {
 /* Generic style components. */
 
 .cursive { font-family: "Comic Sans MS", cursive; }
-.hide    { visibility: hidden; }
+.invisible { visibility: hidden; }
 
 .border   { border: 1px solid; }
 .clearfix { clear: all; }
