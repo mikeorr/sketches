@@ -32,6 +32,15 @@ function init() {
     }
 }
 
+function showColon() {
+    DOM.colon.classList.remove("invisible");
+}
+
+function toggleColon() {
+    DOM.colon.classList.toggle("invisible");
+}
+
+
 // Callback for 'Start' button.
 function start() {
     if (DOM.minutes.value) {
@@ -40,8 +49,8 @@ function start() {
         DOM.progress.value = counter;
         DOM.progress.max = goal;
         clearInterval(interval_id);
+        showColon();
         tick();
-        DOM.colon.classList.remove("invisible");
         interval_id = setInterval(tick, 1000);
     }
 }
@@ -49,14 +58,14 @@ function start() {
 // Callback for 'Stop' button.
 function stop() {
     clearInterval(interval_id);
-    DOM.colon.classList.remove("invisible");
+    showColon();
 }
 
 // Callback for 'Reset' button.
 function reset() {
     clearInterval(interval_id);
     DOM.minutes.value = DEFAULT_MINUTES;
-    DOM.colon.classList.remove("invisible");
+    showColon();
 }
 
 function tick() {
@@ -68,7 +77,7 @@ function tick() {
         const second = Math.floor(waiting % 60).toString().padStart(2, "0");
         DOM.minute.innerText = minute;
         DOM.second.innerText = second;
-        DOM.colon.classList.toggle("invisible");
+        toggleColon();
         DOM.progress.value = counter;
     } else {
     }
